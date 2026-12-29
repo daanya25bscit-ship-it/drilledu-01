@@ -1,20 +1,15 @@
-# Source-Code/
+# apk/
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
 
 ```powershell
-cd Source-Code
-flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
+cd ..\Source-Code
 flutter build apk --release
+Copy-Item ..\Source-Code\build\app\outputs\flutter-apk\app-release.apk .\<app_name>-1.0.0.apk
 ```
 
-## Starting a new project here
+Install on a connected phone with `adb install -r <file>.apk`, or with
+`flutter install` from `Source-Code/`.
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+Release builds currently use the Flutter debug signing config. Configure a production
+keystore before publishing to a store.
