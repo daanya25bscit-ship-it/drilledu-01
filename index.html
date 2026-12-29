@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>DrillEdu — Interactive Learning Drills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="images/logo.svg" alt="DrillEdu logo" class="brand-icon">
+        <span class="brand-name">DrillEdu</span>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="header-streak" title="Current streak">🔥 0</span>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button class="icon-btn" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <!-- Slide-down Responsive Navigation Menu -->
+    <nav class="drawer-nav hidden" id="drawer-nav" aria-label="Full navigation menu">
+      <button class="drawer-link active" data-nav="home">🏠 Home</button>
+      <button class="drawer-link" data-nav="learn">📖 Learn</button>
+      <button class="drawer-link" data-nav="topics">🛡️ Safety Topics</button>
+      <button class="drawer-link" data-nav="drills">⚡ Quiz</button>
+      <button class="drawer-link" data-nav="checklist">✅ Checklist</button>
+      <button class="drawer-link" data-nav="progress">📊 Progress</button>
+      <button class="drawer-link" data-nav="about">ℹ️ About</button>
+      <a class="drawer-link" href="html/dashboard.html" style="text-decoration:none;">🎓 Dashboard</a>
+      <a class="drawer-link" href="html/profile.html" style="text-decoration:none;">👤 Profile</a>
+      <a class="drawer-link" href="html/settings.html" style="text-decoration:none;">⚙️ Settings</a>
+      <a class="drawer-link" href="html/contact.html" style="text-decoration:none;">✉️ Contact</a>
+      <a class="drawer-link" href="html/login.html" style="text-decoration:none;">🔑 Login</a>
+    </nav>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active" aria-label="Home">
+        <div class="greeting-block">
+          <p class="subtitle" id="home-date">Ready to learn?</p>
+          <h1 class="title">Welcome to DrillEdu, <span id="user-name-display">Learner</span>!</h1>
+        </div>
+
+        <!-- School Safety Hero Introduction -->
+        <div class="card hero-card">
+          <span class="hero-tag">School Safety Training</span>
+          <h2 class="hero-title">Be Prepared. Stay Safe.</h2>
+          <p class="hero-text">
+            DrillEdu helps students and teachers practice essential school safety
+            drills—including fire evacuation, earthquake response, and campus
+            emergency readiness—through quick, interactive exercises.
+          </p>
+          <div class="hero-highlights">
+            <span>🔥 Fire Safety</span>
+            <span>🌍 Earthquakes</span>
+            <span>🛡️ Lockdown</span>
+          </div>
+          <button class="btn btn-hero" data-nav="drills">Get Started →</button>
+        </div>
+
+        <!-- Daily Goal Card -->
+        <div class="card goal-card">
+          <div class="goal-header">
+            <div>
+              <p class="card-label">Daily Goal</p>
+              <h2 class="goal-count"><span id="daily-done">0</span> / <span id="daily-target">3</span> drills</h2>
+            </div>
+            <div class="xp-badge"><span id="total-xp">0</span> XP</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="daily-progress-bar" style="width: 0%"></div>
+          </div>
+          <p class="goal-hint" id="goal-hint">Complete a quick drill to keep your streak alive.</p>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="home-accuracy">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="home-completed">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="home-streak">0d</span>
+            <span class="stat-label">Streak</span>
+          </div>
+        </div>
+
+        <!-- Featured Drill -->
+        <div class="section-header">
+          <h2>Recommended Next</h2>
+          <button class="text-btn" data-nav="drills">See all</button>
+        </div>
+        <div id="recommended-drill" class="card featured-card"></div>
+
+        <!-- Subject Quick Access -->
+        <div class="section-header">
+          <h2>Subjects</h2>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </section>
+
+      <!-- LEARN VIEW -->
+      <section id="view-learn" class="view" aria-label="Learn">
+        <div class="greeting-block">
+          <h1 class="title">Learn Safety</h1>
+          <p class="subtitle">Step-by-step guides before you take a drill.</p>
+        </div>
+
+        <div class="card hero-card">
+          <span class="hero-tag">Intro Module</span>
+          <h2 class="hero-title">Introduction to School Safety Drills</h2>
+          <p class="hero-text">
+            A school safety drill is a practice activity that shows students and
+            teachers what to do during an emergency, such as a fire, earthquake,
+            or lockdown.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🎯 Purpose of Safety Drills</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            The main purpose is to help everyone stay calm and know the exact
+            steps to follow before a real emergency happens.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">⭐ Why They Are Important</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            Emergencies can happen without warning. Regular practice teaches
+            safe exits, classroom rules, and how to listen to teachers quickly
+            so nobody panics or gets left behind.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">✅ Benefits of Practicing</h2>
+          <ul class="about-list">
+            <li>Helps students feel confident and less scared</li>
+            <li>Makes leaving the building faster and safer</li>
+            <li>Builds teamwork between students and teachers</li>
+            <li>Reduces mistakes and injuries during real emergencies</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">Module 1</span>
+          <h2 class="card-title" style="margin-top:8px;">🔥 Fire Safety Awareness</h2>
+          <div style="margin-top:10px;">
+            <strong style="font-size:0.9rem;">1. Fire Prevention</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Never play with matches, lighters, or electrical outlets. Keep hallways,
+              doors, and fire exits clear of bags and clutter at all times.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">2. Alarm Recognition</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              A loud, continuous ring or flashing light means a fire alarm. Stop
+              what you are doing right away and leave your school bag behind.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">3. School Evacuation Awareness</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Walk calmly in a single line to the nearest marked exit. Stay low if
+              there is smoke, never use elevators, and gather at the assembly point.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">4. Following Teacher Instructions</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Listen carefully to your teacher, stay with your class during roll
+              call, and never go back inside the building until told it is safe.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Module 2</span>
+          <h2 class="card-title" style="margin-top:8px;">🌍 Earthquake Safety Awareness</h2>
+          <div style="margin-top:10px;">
+            <strong style="font-size:0.9rem;">1. Preparedness Before a Quake</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Know the safest spot in your classroom (away from windows, glass,
+              and tall shelves). Keep walkways clear and know where the school
+              assembly point is located.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">2. Drop, Cover, and Hold On</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              As soon as shaking starts, <strong>Drop</strong> to your hands and
+              knees, take <strong>Cover</strong> under a sturdy desk or table to
+              protect your head and neck, and <strong>Hold On</strong> until the
+              shaking completely stops.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">3. Hazards to Avoid</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Stay indoors during shaking—do not run outside, stand in doorways,
+              or use elevators. Stay away from windows, ceiling lights, and heavy
+              furniture.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">4. After the Shaking Stops</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Listen to your teacher's instructions, walk calmly to the open
+              assembly area, and be ready for aftershocks. Report any injuries
+              or damage to a teacher right away.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Module 3</span>
+          <h2 class="card-title" style="margin-top:8px;">🚪 Emergency Evacuation</h2>
+          <div style="margin-top:10px;">
+            <strong style="font-size:0.9rem;">1. School Evacuation Plans</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Every classroom has a posted exit map showing the primary and backup
+              routes. Learn both routes so you can leave safely even if one
+              hallway is blocked.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">2. Designated Assembly Areas</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              After leaving the building, go straight to your class's assigned
+              outdoor assembly area—away from buildings, trees, and driveways.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">3. Teacher Guidance</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Stay quiet and follow your teacher's directions. Walk quickly
+              without running or pushing, and help younger students or anyone
+              who needs support.
+            </p>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">4. Attendance Checks</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:2px;">
+              Line up with your class so your teacher can take roll call and
+              confirm everyone is safe. Stay in the assembly area until an
+              official all-clear is given.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Module 4</span>
+          <h2 class="card-title" style="margin-top:8px;">🛡️ Lockdown Procedure</h2>
+          <p class="muted-text">Lock classroom doors, turn off lights, move away from windows and doors, stay completely silent, and wait for official clearance.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Module 5</span>
+          <h2 class="card-title" style="margin-top:8px;">🧰 General Emergency Preparedness</h2>
+          <img
+            src="images/preparedness.svg"
+            alt="Illustration showing a safety kit, emergency exit sign, and emergency contacts phone"
+            style="width:100%; height:auto; border-radius:12px; margin:8px 0 12px;"
+          >
+          <p class="muted-text" style="line-height:1.55;">
+            Being prepared means thinking ahead so you know how to stay safe in
+            any school emergency—whether it is severe weather, a medical issue,
+            or a power outage.
+          </p>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">Quick Safety Tips</strong>
+            <ul class="about-list" style="margin-top:4px;">
+              <li>Know where your classroom first-aid kit and exit map are</li>
+              <li>Memorize at least one parent or guardian phone number</li>
+              <li>Stay calm, breathe deeply, and keep your hands free</li>
+              <li>Tell a trusted teacher right away if you notice a hazard</li>
+            </ul>
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.9rem;">Educational Examples</strong>
+            <p class="muted-text" style="line-height:1.55; margin-top:4px;">
+              <strong>Example 1:</strong> You see a wet spill in the hallway—instead
+              of running past it, alert a teacher so no one slips.
+            </p>
+            <p class="muted-text" style="line-height:1.55; margin-top:6px;">
+              <strong>Example 2:</strong> A classmate feels dizzy during PE—help
+              them sit down and immediately call the teacher or school nurse.
+            </p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" data-nav="drills">Practice with a Quiz →</button>
+      </section>
+
+      <!-- SAFETY TOPICS VIEW -->
+      <section id="view-topics" class="view" aria-label="Safety Topics">
+        <div class="greeting-block">
+          <h1 class="title">Safety Topics</h1>
+          <p class="subtitle">Key emergency protocols every student should know.</p>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <input
+            type="search"
+            id="topic-search-input"
+            class="text-input"
+            placeholder="🔍 Search safety topics or modules (e.g. fire, earthquake)..."
+            aria-label="Search safety topics"
+          >
+        </div>
+
+        <div id="topic-search-results" class="subject-grid" style="margin-bottom:14px;"></div>
+
+        <div class="subject-grid" id="default-topics-grid">
+          <button class="subject-card" data-nav="learn">
+            <span class="subject-icon">🔥</span>
+            <span class="subject-name">Fire Safety</span>
+            <span class="subject-meta">Exits &amp; assembly points</span>
+          </button>
+          <button class="subject-card" data-nav="learn">
+            <span class="subject-icon">🌍</span>
+            <span class="subject-name">Earthquake</span>
+            <span class="subject-meta">Drop, cover, hold on</span>
+          </button>
+          <button class="subject-card" data-nav="learn">
+            <span class="subject-icon">🛡️</span>
+            <span class="subject-name">Lockdown</span>
+            <span class="subject-meta">Locks, lights, silence</span>
+          </button>
+          <button class="subject-card" data-nav="checklist">
+            <span class="subject-icon">🧰</span>
+            <span class="subject-name">Emergency Kit</span>
+            <span class="subject-meta">Supplies &amp; contacts</span>
+          </button>
+          <button class="subject-card" data-nav="learn">
+            <span class="subject-icon">🚑</span>
+            <span class="subject-name">First Aid</span>
+            <span class="subject-meta">Calling help safely</span>
+          </button>
+          <button class="subject-card" data-nav="drills">
+            <span class="subject-icon">⚡</span>
+            <span class="subject-name">Quick Quizzes</span>
+            <span class="subject-meta">Test your knowledge</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CHECKLIST VIEW -->
+      <section id="view-checklist" class="view" aria-label="Checklist">
+        <div class="greeting-block">
+          <h1 class="title">Safety Checklist</h1>
+          <p class="subtitle">Track your readiness items — saved automatically.</p>
+        </div>
+
+        <div class="card">
+          <div class="mastery-row" style="margin-bottom:10px;">
+            <span>Completion Progress (<strong id="checklist-percent">0%</strong>)</span>
+            <span id="checklist-count">0 / 6 done</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="checklist-progress-bar" style="width: 0%"></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-primary" id="checklist-mark-all" style="flex:1; padding:8px 12px; font-size:0.84rem;">Mark All Done</button>
+            <button class="btn" id="checklist-reset" style="flex:1; padding:8px 12px; font-size:0.84rem; border:1px solid var(--border); background:var(--bg); color:var(--text);">Reset</button>
+          </div>
+        </div>
+
+        <div class="card" id="checklist-items"></div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section id="view-about" class="view" aria-label="About">
+        <div class="greeting-block">
+          <h1 class="title">About DrillEdu</h1>
+          <p class="subtitle">School Safety &amp; Interactive Learning</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">❗ Problem Statement</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            Many students only practice school safety drills once or twice a year,
+            which makes it easy to forget important evacuation steps, emergency
+            alarms, and protective actions during a real crisis. Traditional paper
+            handouts are rarely engaging or easy to review on mobile devices.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">💡 Proposed Solution</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            DrillEdu provides a simple, mobile-friendly web application that turns
+            school safety training into bite-sized learning modules, an interactive
+            readiness checklist, and self-paced multiple-choice quizzes with instant
+            feedback and explanations.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🎯 Objective</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            To help students and educators stay calm, confident, and prepared for
+            fires, earthquakes, evacuations, and everyday school emergencies through
+            regular, easy-to-access digital practice.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🏫 Application</h2>
+          <p class="muted-text" style="line-height:1.6;">
+            DrillEdu can be used in classrooms for guided safety lessons, before
+            scheduled school drills, or at home by students and parents to review
+            emergency procedures together on phones, tablets, or computers.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">✨ Application Features</h2>
+          <ul class="about-list">
+            <li>Step-by-step modules for fire, earthquake, evacuation, and preparedness</li>
+            <li>15-question School Safety Quiz with score review and explanations</li>
+            <li>Interactive safety checklist with live completion percentage</li>
+            <li>Topic search to quickly find matching safety modules</li>
+            <li>Offline-first progress saved in browser localStorage</li>
+            <li>Light and dark mode with responsive mobile navigation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🚀 Future Improvements</h2>
+          <ul class="about-list">
+            <li>Teacher dashboard to assign drills and view class readiness</li>
+            <li>Cloud sync for student accounts across multiple devices</li>
+            <li>Audio read-aloud and multi-language support for younger learners</li>
+            <li>Downloadable PDF certificates for completed safety modules</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-full" data-nav="profile">Open Profile &amp; Settings</button>
+      </section>
+
+      <!-- DRILLS VIEW -->
+      <section id="view-drills" class="view" aria-label="Drills">
+        <div class="greeting-block">
+          <h1 class="title">Practice Drills</h1>
+          <p class="subtitle">Pick a deck to sharpen your skills.</p>
+        </div>
+
+        <div class="filter-chips" id="subject-filters" role="tablist" aria-label="Filter by subject"></div>
+        <div class="drill-list" id="drill-list"></div>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section id="view-progress" class="view" aria-label="Progress">
+        <div class="greeting-block">
+          <h1 class="title">Your Progress</h1>
+          <p class="subtitle">Track mastery across every subject.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="prog-xp">0</span>
+            <span class="stat-label">Total XP</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="prog-drills">0</span>
+            <span class="stat-label">Drills</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="prog-accuracy">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Completed Lessons</h2>
+          <div class="mastery-row" style="margin-bottom:8px;">
+            <span>Lessons Completed</span>
+            <span id="prog-lessons-count">0 / 5</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:12px;">
+            <div class="progress-fill" id="prog-lessons-bar" style="width: 0%"></div>
+          </div>
+          <div id="prog-lessons-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Checklist Completion</h2>
+          <div class="mastery-row" style="margin-bottom:8px;">
+            <span>Safety Readiness (<strong id="prog-checklist-pct">0%</strong>)</span>
+            <span id="prog-checklist-count">0 / 6 done</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="prog-checklist-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Subject Mastery</h2>
+          <div id="mastery-list" class="mastery-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Recent Sessions</h2>
+          <div id="history-list" class="history-list">
+            <p class="empty-state">No completed drills yet. Start one from the Drills tab!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="view" aria-label="Profile">
+        <div class="greeting-block">
+          <h1 class="title">Profile & Settings</h1>
+          <p class="subtitle">Customize your learning experience.</p>
+        </div>
+
+        <div class="card settings-card">
+          <label class="form-label" for="input-name">Display Name</label>
+          <div class="input-row">
+            <input type="text" id="input-name" class="text-input" maxlength="24" placeholder="Enter your name">
+            <button class="btn btn-primary" id="save-name-btn">Save</button>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <label class="form-label" for="select-goal">Daily Drill Goal</label>
+          <select id="select-goal" class="text-input">
+            <option value="1">1 drill / day (Casual)</option>
+            <option value="3">3 drills / day (Regular)</option>
+            <option value="5">5 drills / day (Intense)</option>
+            <option value="10">10 drills / day (Hardcore)</option>
+          </select>
+        </div>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div>
+              <strong>Dark Mode</strong>
+              <p class="muted-text">Easier on the eyes at night</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="dark-mode-checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card settings-card danger-card">
+          <strong>Reset Progress</strong>
+          <p class="muted-text">Clear all saved XP, streak, and session history from this device.</p>
+          <button class="btn btn-danger" id="reset-progress-btn">Reset All Data</button>
+        </div>
+      </section>
+
+      <!-- ACTIVE DRILL SESSION VIEW -->
+      <section id="view-session" class="view" aria-label="Drill Session">
+        <div class="session-header">
+          <button class="icon-btn" id="exit-session-btn" aria-label="Exit drill">✕</button>
+          <div class="session-progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="session-progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <span class="session-counter" id="session-counter">1/5</span>
+        </div>
+
+        <div id="session-question-area">
+          <span class="badge" id="session-subject-badge">Math</span>
+          <h2 class="question-text" id="question-text">Question appears here</h2>
+          <div class="options-list" id="options-list"></div>
+          <div class="feedback-box hidden" id="feedback-box">
+            <p class="feedback-title" id="feedback-title"></p>
+            <p class="feedback-text" id="feedback-text"></p>
+          </div>
+          <button class="btn btn-primary btn-full hidden" id="next-question-btn">Continue</button>
+        </div>
+
+        <div id="session-summary" class="summary-area hidden">
+          <div class="summary-icon" id="summary-icon">🎉</div>
+          <h2 class="title">Quiz Results</h2>
+          <p class="subtitle" id="summary-subtitle">Great job practicing today.</p>
+          <div class="stats-grid" style="margin-top:16px;">
+            <div class="stat-card">
+              <span class="stat-value" id="summary-score">0/0</span>
+              <span class="stat-label">Total Score</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="summary-correct" style="color:var(--success);">0</span>
+              <span class="stat-label">Correct</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="summary-wrong" style="color:var(--danger);">0</span>
+              <span class="stat-label">Incorrect</span>
+            </div>
+          </div>
+          <div class="card" style="text-align:left;">
+            <div class="mastery-row" style="margin-bottom:0;">
+              <span>Accuracy: <strong id="summary-accuracy">0%</strong></span>
+              <span class="badge" id="summary-xp">+0 XP</span>
+            </div>
+          </div>
+          <div class="card" style="text-align:left;">
+            <h3 class="card-title">Answer Review &amp; Explanations</h3>
+            <div id="summary-review"></div>
+          </div>
+          <button class="btn btn-primary btn-full" id="retake-session-btn">↻ Retake Quiz</button>
+          <button class="btn btn-full" id="finish-session-btn" style="border:1px solid var(--border); background:var(--surface); color:var(--text);">Back to Quizzes</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Responsive Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-nav="learn">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Learn</span>
+      </button>
+      <button class="nav-item" data-nav="topics">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-label">Topics</span>
+      </button>
+      <button class="nav-item" data-nav="drills">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Quiz</span>
+      </button>
+      <button class="nav-item" data-nav="checklist">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Checklist</span>
+      </button>
+      <button class="nav-item" data-nav="progress">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </button>
+      <button class="nav-item" data-nav="about">
+        <span class="nav-icon">ℹ️</span>
+        <span class="nav-label">About</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

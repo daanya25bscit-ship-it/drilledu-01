@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Contact Us — DrillEdu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .contact-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    textarea.text-input {
+      resize: vertical;
+      min-height: 110px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 5px;
+      min-height: 1.1em;
+    }
+
+    .text-input.invalid {
+      border-color: var(--danger);
+    }
+
+    .confirm-box {
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      color: var(--success);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .confirm-box h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .confirm-box p {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-shell">
+    <header class="top-bar" style="border-radius:16px; margin-bottom:18px;">
+      <div class="brand">
+        <img src="../images/logo.svg" alt="DrillEdu logo" class="brand-icon">
+        <span class="brand-name">DrillEdu</span>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="icon-btn" title="Back to Home" style="text-decoration:none;">🏠</a>
+      </div>
+    </header>
+
+    <div class="greeting-block">
+      <h1 class="title">Contact Us</h1>
+      <p class="subtitle">Have a question or suggestion about school safety drills? Send us a message.</p>
+    </div>
+
+    <div class="card" id="contact-card">
+      <form id="contact-form" novalidate>
+        <div class="field-group">
+          <label class="form-label" for="contact-name">Your Name</label>
+          <input
+            type="text"
+            id="contact-name"
+            class="text-input"
+            placeholder="e.g., Alex Johnson"
+            autocomplete="name"
+            required
+          >
+          <p class="error-msg" id="name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label" for="contact-email">Email Address</label>
+          <input
+            type="email"
+            id="contact-email"
+            class="text-input"
+            placeholder="student@school.edu"
+            autocomplete="email"
+            required
+          >
+          <p class="error-msg" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label" for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            class="text-input"
+            placeholder="Write your question, feedback, or safety suggestion..."
+            required
+          ></textarea>
+          <p class="error-msg" id="message-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;">Send Message</button>
+      </form>
+
+      <div id="contact-confirmation" class="confirm-box hidden" role="status">
+        <h2>Message Sent! 🎉</h2>
+        <p>Thank you, <strong id="confirm-sender"></strong>. We received your message and will reply to <strong id="confirm-email"></strong> soon.</p>
+        <button type="button" class="btn btn-primary" id="send-another-btn" style="margin-top:14px;">Send Another Message</button>
+      </div>
+    </div>
+
+    <a href="../index.html" class="btn btn-full" style="display:block; text-align:center; text-decoration:none; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+      ← Back to DrillEdu Home
+    </a>
+  </div>
+
+  <script>
+    (() => {
+      // Match saved theme
+      try {
+        const saved = JSON.parse(localStorage.getItem("drilledu_state_v1") || "{}");
+        if (saved.theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch {}
+
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("contact-name");
+      const emailInput = document.getElementById("contact-email");
+      const messageInput = document.getElementById("contact-message");
+
+      const nameError = document.getElementById("name-error");
+      const emailError = document.getElementById("email-error");
+      const messageError = document.getElementById("message-error");
+      const confirmation = document.getElementById("contact-confirmation");
+
+      function setError(input, errorEl, msg) {
+        errorEl.textContent = msg;
+        input.classList.toggle("invalid", Boolean(msg));
+        return !msg;
+      }
+
+      function validateName() {
+        const val = nameInput.value.trim();
+        if (!val) return setError(nameInput, nameError, "Please enter your name.");
+        if (val.length < 2) return setError(nameInput, nameError, "Name must be at least 2 characters.");
+        return setError(nameInput, nameError, "");
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!val) return setError(emailInput, emailError, "Please enter your email address.");
+        if (!pattern.test(val)) return setError(emailInput, emailError, "Please enter a valid email address.");
+        return setError(emailInput, emailError, "");
+      }
+
+      function validateMessage() {
+        const val = messageInput.value.trim();
+        if (!val) return setError(messageInput, messageError, "Please write a message before sending.");
+        if (val.length < 10) return setError(messageInput, messageError, "Message must be at least 10 characters.");
+        return setError(messageInput, messageError, "");
+      }
+
+      nameInput.addEventListener("input", validateName);
+      emailInput.addEventListener("input", validateEmail);
+      messageInput.addEventListener("input", validateMessage);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ok = [
+          validateName(),
+          validateEmail(),
+          validateMessage()
+        ].every(Boolean);
+
+        if (!ok) return;
+
+        document.getElementById("confirm-sender").textContent = nameInput.value.trim();
+        document.getElementById("confirm-email").textContent = emailInput.value.trim();
+        form.classList.add("hidden");
+        confirmation.classList.remove("hidden");
+      });
+
+      document.getElementById("send-another-btn").addEventListener("click", () => {
+        form.reset();
+        form.classList.remove("hidden");
+        confirmation.classList.add("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>

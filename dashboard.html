@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Student Dashboard — DrillEdu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .dash-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-list-item:last-child {
+      border-bottom: none;
+    }
+    .dash-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .status-pending {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="../images/logo.svg" alt="DrillEdu logo" class="brand-icon">
+        <span class="brand-name">DrillEdu</span>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="dash-streak">🔥 0</span>
+        <a href="../index.html" class="icon-btn" title="Back to Home" style="text-decoration:none;">🏠</a>
+      </div>
+    </header>
+
+    <main class="main-content" style="padding-bottom: 32px;">
+      <!-- Welcome Message -->
+      <div class="greeting-block">
+        <p class="subtitle">Student Dashboard</p>
+        <h1 class="title">Welcome back, <span id="dash-name">Learner</span>!</h1>
+      </div>
+
+      <!-- Quiz Progress Summary -->
+      <div class="card hero-card">
+        <span class="hero-tag">Quiz Progress</span>
+        <div class="goal-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="goal-count"><span id="dash-accuracy">0%</span> Accuracy</h2>
+            <p class="goal-hint" style="margin-top:4px;">
+              <span id="dash-drills">0</span> quizzes completed • <span id="dash-xp">0</span> XP earned
+            </p>
+          </div>
+          <a href="../index.html" class="btn btn-hero" style="width:auto; padding:9px 14px; font-size:0.86rem; text-decoration:none;">Start Quiz</a>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dash-quiz-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="dash-lessons-count">0/3</span>
+          <span class="stat-label">Lessons Done</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="dash-checklist-count">0/6</span>
+          <span class="stat-label">Checklist</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="dash-streak-card">0d</span>
+          <span class="stat-label">Streak</span>
+        </div>
+      </div>
+
+      <!-- Available Safety Topics -->
+      <div class="section-header">
+        <h2>Available Safety Topics</h2>
+        <a href="../index.html" class="text-btn" style="text-decoration:none;">Open App</a>
+      </div>
+      <div class="subject-grid" style="margin-bottom:16px;">
+        <div class="subject-card">
+          <span class="subject-icon">🔥</span>
+          <span class="subject-name">Fire Evacuation</span>
+          <span class="subject-meta">Exits &amp; assembly points</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🌍</span>
+          <span class="subject-name">Earthquake Safety</span>
+          <span class="subject-meta">Drop, cover &amp; hold on</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🛡️</span>
+          <span class="subject-name">Lockdown Drill</span>
+          <span class="subject-meta">Locks, lights &amp; silence</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🚑</span>
+          <span class="subject-name">First Aid Basics</span>
+          <span class="subject-meta">Calling help safely</span>
+        </div>
+      </div>
+
+      <!-- Learning Activities -->
+      <div class="card">
+        <h2 class="card-title">Learning Activities</h2>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">📖 Read Safety Guides</div>
+            <p class="muted-text">Review step-by-step emergency procedures</p>
+          </div>
+          <span class="status-pill status-pending">Active</span>
+        </div>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">⚡ Practice Safety Quizzes</div>
+            <p class="muted-text">Earn XP with instant feedback</p>
+          </div>
+          <span class="status-pill status-pending" id="dash-quiz-status">0 done</span>
+        </div>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">✅ Complete Readiness Checklist</div>
+            <p class="muted-text">Verify exits, contacts &amp; supplies</p>
+          </div>
+          <span class="status-pill status-pending" id="dash-check-status">0/6</span>
+        </div>
+      </div>
+
+      <!-- Completed Lessons -->
+      <div class="card">
+        <h2 class="card-title">Completed Lessons</h2>
+        <div id="dash-lessons-list"></div>
+      </div>
+
+      <a href="../index.html" class="btn btn-primary btn-full" style="display:block; text-align:center; text-decoration:none;">
+        ← Return to DrillEdu
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "drilledu_state_v1";
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {}
+
+      if (state.theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      const name = state.name || "Learner";
+      const xp = state.xp || 0;
+      const streak = state.streak || 0;
+      const drills = state.completedDrills || 0;
+      const correct = state.totalCorrect || 0;
+      const answered = state.totalAnswered || 0;
+      const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+
+      const checklistObj = state.checklist || {};
+      const checkDone = Object.values(checklistObj).filter(Boolean).length;
+
+      document.getElementById("dash-name").textContent = name;
+      document.getElementById("dash-streak").textContent = `🔥 ${streak}`;
+      document.getElementById("dash-streak-card").textContent = `${streak}d`;
+      document.getElementById("dash-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("dash-drills").textContent = drills;
+      document.getElementById("dash-xp").textContent = xp;
+      document.getElementById("dash-quiz-bar").style.width = `${accuracy}%`;
+      document.getElementById("dash-checklist-count").textContent = `${checkDone}/6`;
+      document.getElementById("dash-quiz-status").textContent = `${drills} done`;
+      document.getElementById("dash-check-status").textContent = `${checkDone}/6`;
+
+      const lessons = [
+        { title: "Fire Evacuation Basics", done: drills >= 1 },
+        { title: "Earthquake: Drop, Cover & Hold On", done: drills >= 2 },
+        { title: "Lockdown Procedure", done: drills >= 3 }
+      ];
+      const lessonsDone = lessons.filter((l) => l.done).length;
+      document.getElementById("dash-lessons-count").textContent = `${lessonsDone}/${lessons.length}`;
+
+      document.getElementById("dash-lessons-list").innerHTML = lessons
+        .map(
+          (l) => `
+          <div class="dash-list-item">
+            <div class="dash-item-title">${l.done ? "✅" : "📘"} ${l.title}</div>
+            <span class="status-pill ${l.done ? "status-done" : "status-pending"}">
+              ${l.done ? "Completed" : "Up Next"}
+            </span>
+          </div>
+        `
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

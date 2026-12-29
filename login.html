@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Login — DrillEdu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .auth-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .text-input {
+      padding-right: 64px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 1.1em;
+    }
+
+    .text-input.invalid {
+      border-color: var(--danger);
+    }
+
+    .auth-status {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .auth-status.success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .auth-footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="../images/logo.svg" alt="DrillEdu logo" class="auth-logo">
+        <h1 class="title">Welcome Back</h1>
+        <p class="subtitle">Sign in to continue your school safety drills.</p>
+      </div>
+
+      <div id="auth-status" class="auth-status hidden" role="status"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="text-input"
+            placeholder="student@school.edu"
+            autocomplete="email"
+            required
+          >
+          <p class="error-msg" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="text-input"
+              placeholder="Enter at least 6 characters"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-pass-btn"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <p class="error-msg" id="password-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <div class="auth-footer">
+        New to DrillEdu? <a href="register.html">Create an Account</a>
+        <div style="margin-top:8px;">
+          <a href="../index.html">← Back to DrillEdu Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById("login-form");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const emailError = document.getElementById("email-error");
+      const passwordError = document.getElementById("password-error");
+      const toggleBtn = document.getElementById("toggle-password");
+      const statusBox = document.getElementById("auth-status");
+
+      // Apply saved theme if present
+      try {
+        const saved = JSON.parse(localStorage.getItem("drilledu_state_v1") || "{}");
+        if (saved.theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch {}
+
+      // Show / Hide password toggle
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        toggleBtn.textContent = isHidden ? "Hide" : "Show";
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        toggleBtn.setAttribute("aria-pressed", String(isHidden));
+      });
+
+      function validateEmail() {
+        const value = emailInput.value.trim();
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!value) {
+          emailError.textContent = "Email address is required.";
+          emailInput.classList.add("invalid");
+          return false;
+        }
+        if (!pattern.test(value)) {
+          emailError.textContent = "Please enter a valid email address.";
+          emailInput.classList.add("invalid");
+          return false;
+        }
+        emailError.textContent = "";
+        emailInput.classList.remove("invalid");
+        return true;
+      }
+
+      function validatePassword() {
+        const value = passwordInput.value;
+        if (!value) {
+          passwordError.textContent = "Password is required.";
+          passwordInput.classList.add("invalid");
+          return false;
+        }
+        if (value.length < 6) {
+          passwordError.textContent = "Password must be at least 6 characters.";
+          passwordInput.classList.add("invalid");
+          return false;
+        }
+        passwordError.textContent = "";
+        passwordInput.classList.remove("invalid");
+        return true;
+      }
+
+      emailInput.addEventListener("input", validateEmail);
+      passwordInput.addEventListener("input", validatePassword);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailOk = validateEmail();
+        const passOk = validatePassword();
+        if (!emailOk || !passOk) return;
+
+        // Save signed-in display name locally (demo auth)
+        try {
+          const state = JSON.parse(localStorage.getItem("drilledu_state_v1") || "{}");
+          const namePart = emailInput.value.trim().split("@")[0];
+          state.name = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+          localStorage.setItem("drilledu_state_v1", JSON.stringify(state));
+        } catch {}
+
+        statusBox.textContent = "Login successful! Redirecting to DrillEdu...";
+        statusBox.className = "auth-status success";
+        setTimeout(() => {
+          window.location.href = "../index.html";
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>

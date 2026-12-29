@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Student Profile — DrillEdu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .dash-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-list-item:last-child {
+      border-bottom: none;
+    }
+    .dash-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .status-pending {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="../images/logo.svg" alt="DrillEdu logo" class="brand-icon">
+        <span class="brand-name">DrillEdu</span>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="prof-streak">🔥 0</span>
+        <a href="../index.html" class="icon-btn" title="Back to Home" style="text-decoration:none;">🏠</a>
+      </div>
+    </header>
+
+    <main class="main-content" style="padding-bottom: 32px;">
+      <!-- Profile & Welcome Message -->
+      <div class="card profile-hero">
+        <div class="avatar-circle" id="prof-avatar">L</div>
+        <div>
+          <span class="badge" id="prof-level">Level 1 Student</span>
+          <h1 class="title" style="font-size:1.35rem; margin-top:4px;">Welcome, <span id="prof-name">Learner</span>!</h1>
+          <p class="muted-text">School Safety Readiness Profile</p>
+        </div>
+      </div>
+
+      <!-- Quiz Progress -->
+      <div class="card hero-card">
+        <span class="hero-tag">Quiz Progress</span>
+        <div class="goal-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="goal-count"><span id="prof-accuracy">0%</span> Accuracy</h2>
+            <p class="goal-hint" style="margin-top:4px;">
+              <span id="prof-drills">0</span> quizzes completed • <span id="prof-xp">0</span> XP earned
+            </p>
+          </div>
+          <a href="../index.html" class="btn btn-hero" style="width:auto; padding:9px 14px; font-size:0.86rem; text-decoration:none;">Practice</a>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prof-quiz-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Available Safety Topics -->
+      <div class="section-header">
+        <h2>Available Safety Topics</h2>
+      </div>
+      <div class="subject-grid" style="margin-bottom:16px;">
+        <div class="subject-card">
+          <span class="subject-icon">🔥</span>
+          <span class="subject-name">Fire Safety</span>
+          <span class="subject-meta">Exits &amp; roll call</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🌍</span>
+          <span class="subject-name">Earthquake</span>
+          <span class="subject-meta">Drop, cover &amp; hold on</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🛡️</span>
+          <span class="subject-name">Lockdown</span>
+          <span class="subject-meta">Locks, lights &amp; silence</span>
+        </div>
+        <div class="subject-card">
+          <span class="subject-icon">🚑</span>
+          <span class="subject-name">First Aid</span>
+          <span class="subject-meta">Emergency response</span>
+        </div>
+      </div>
+
+      <!-- Learning Activities -->
+      <div class="card">
+        <h2 class="card-title">Learning Activities</h2>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">📖 Safety Guides</div>
+            <p class="muted-text">Learn emergency protocols</p>
+          </div>
+          <span class="status-pill status-pending">Available</span>
+        </div>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">⚡ Safety Quizzes</div>
+            <p class="muted-text">Interactive drills with XP</p>
+          </div>
+          <span class="status-pill status-pending" id="prof-quiz-status">0 done</span>
+        </div>
+        <div class="dash-list-item">
+          <div>
+            <div class="dash-item-title">✅ Readiness Checklist</div>
+            <p class="muted-text">Track classroom safety items</p>
+          </div>
+          <span class="status-pill status-pending" id="prof-check-status">0/6</span>
+        </div>
+      </div>
+
+      <!-- Completed Lessons -->
+      <div class="card">
+        <h2 class="card-title">Completed Lessons</h2>
+        <div id="prof-lessons-list"></div>
+      </div>
+
+      <a href="../index.html" class="btn btn-primary btn-full" style="display:block; text-align:center; text-decoration:none;">
+        ← Back to DrillEdu
+      </a>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem("drilledu_state_v1") || "{}");
+      } catch {}
+
+      if (state.theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      const name = state.name || "Learner";
+      const xp = state.xp || 0;
+      const level = Math.floor(xp / 100) + 1;
+      const streak = state.streak || 0;
+      const drills = state.completedDrills || 0;
+      const correct = state.totalCorrect || 0;
+      const answered = state.totalAnswered || 0;
+      const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+      const checkDone = Object.values(state.checklist || {}).filter(Boolean).length;
+
+      document.getElementById("prof-avatar").textContent = name.charAt(0).toUpperCase();
+      document.getElementById("prof-level").textContent = `Level ${level} Student`;
+      document.getElementById("prof-name").textContent = name;
+      document.getElementById("prof-streak").textContent = `🔥 ${streak}`;
+      document.getElementById("prof-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("prof-drills").textContent = drills;
+      document.getElementById("prof-xp").textContent = xp;
+      document.getElementById("prof-quiz-bar").style.width = `${accuracy}%`;
+      document.getElementById("prof-quiz-status").textContent = `${drills} done`;
+      document.getElementById("prof-check-status").textContent = `${checkDone}/6`;
+
+      const lessons = [
+        { title: "Fire Evacuation Basics", done: drills >= 1 },
+        { title: "Earthquake: Drop, Cover & Hold On", done: drills >= 2 },
+        { title: "Lockdown Procedure", done: drills >= 3 }
+      ];
+
+      document.getElementById("prof-lessons-list").innerHTML = lessons
+        .map(
+          (l) => `
+          <div class="dash-list-item">
+            <div class="dash-item-title">${l.done ? "✅" : "📘"} ${l.title}</div>
+            <span class="status-pill ${l.done ? "status-done" : "status-pending"}">
+              ${l.done ? "Completed" : "Up Next"}
+            </span>
+          </div>
+        `
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>
